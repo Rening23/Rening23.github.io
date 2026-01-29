@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Renny Espinosa — Geospatial Software Portfolio</title>
+  <meta name="description" content="Survey Engineer | GIS Specialist | Python Developer. Full-stack geospatial apps with short demos." />
+  <meta property="og:title" content="Renny Espinosa — Portfolio" />
+  <meta property="og:description" content="Full-stack GIS, hydrology & coordinate transformation tools. Watch demos in each README." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    :root{
+      --bg:#070b16;
+      --panel:rgba(15,26,48,.72);
+      --panel2:rgba(255,255,255,.03);
+      --text:#eaf0ff;
+      --muted:#9fb0d2;
+      --border:rgba(255,255,255,.10);
+      --border2:rgba(255,255,255,.14);
+      --shadow:0 20px 55px rgba(0,0,0,.45);
+      --radius:22px;
+      --max:1120px;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      --sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      --accent:#0ea5e9;
+      --accent2:#22c55e;
+      --accent3:#a855f7;
+      --glass: blur(14px);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(800px 520px at 12% 12%, rgba(14,165,233,.26), transparent 60%),
+        radial-gradient(700px 520px at 90% 10%, rgba(168,85,247,.20), transparent 62%),
+        radial-gradient(900px 650px at 60% 100%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.04), transparent 35%),
+        var(--bg);
+      line-height:1.65;
+    }
+    a{color:inherit;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .mono{font-family:var(--mono)}
+    .wrap{max-width:var(--max);margin:0 auto;padding:18px 18px 70px}
+    .topbar{
+      position:sticky;top:0;z-index:30;
+      padding:12px 18px;
+      background:rgba(7,11,22,.55);
+      backdrop-filter:var(--glass);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      max-width:var(--max);
+      margin:0 auto;
+      display:flex;gap:14px;align-items:center;justify-content:space-between;
+    }
+    .brand{display:flex;align-items:center;gap:10px;min-width:240px}
+    .logo{
+      width:42px;height:42px;border-radius:16px;
+      background:linear-gradient(135deg, rgba(14,165,233,.95), rgba(168,85,247,.85));
+      box-shadow:0 18px 40px rgba(14,165,233,.12);
+      flex:0 0 auto;
+    }
+    .brand b{font-size:1.02rem}
+    .brand span{display:block;color:var(--muted);font-size:.88rem;margin-top:-2px}
+    .navlinks{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--border); background:rgba(255,255,255,.03);
+      font-weight:800;font-size:.9rem;
+    }
+    .chip .dot{width:8px;height:8px;border-radius:999px;background:var(--accent)}
+    .chip .dot.g{background:var(--accent2)}
+    .chip .dot.p{background:var(--accent3)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:10px 12px;border-radius:14px;
+      border:1px solid var(--border2); background:rgba(255,255,255,.04);
+      font-weight:900;
+      box-shadow:0 10px 20px rgba(0,0,0,.2);
+      transition:transform .16s ease, filter .16s ease, border-color .16s ease;
+      text-decoration:none!important;
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.08);border-color:rgba(255,255,255,.2)}
+    .btn.primary{border-color:rgba(14,165,233,.45);background:linear-gradient(180deg,rgba(14,165,233,.26),rgba(14,165,233,.08))}
+    .btn.ghost{background:rgba(255,255,255,.02)}
+    .btn.small{padding:8px 10px;border-radius:12px;font-size:.92rem}
+    .btn.toggle{border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.03)}
+    .btn.toggle.active{border-color:rgba(14,165,233,.55); background:rgba(14,165,233,.10)}
+    .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;align-items:stretch;}
+    @media (max-width:920px){ .hero{grid-template-columns:1fr;} .brand{min-width:unset} }
+    .card{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:var(--panel);
+      box-shadow:var(--shadow);
+      backdrop-filter:var(--glass);
+      padding:18px;
+    }
+    .hero h1{margin:0;font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.18;letter-spacing:.2px;}
+    .hero p{margin:.6rem 0 0;color:var(--muted);max-width:82ch}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(255,255,255,.03);padding:7px 10px;border-radius:999px;font-weight:800;font-size:.9rem}
+    .badge code{font-family:var(--mono);font-weight:900;color:#dfe8ff}
+    .rightbox{display:flex;flex-direction:column;gap:12px}
+    .stat{border:1px solid var(--border);background:rgba(255,255,255,.03);border-radius:18px;padding:12px;}
+    .stat b{display:block;font-size:1.12rem}
+    .stat span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+    .ship{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.02);
+      border-radius:18px;
+      padding:14px;
+      display:grid;gap:10px;
+    }
+    .ship h3{margin:0;font-size:1rem}
+    .bullets{margin:0;padding-left:18px;color:var(--muted)}
+    .bullets li{margin:6px 0}
+    .bullets b{color:var(--text)}
+    .sectionTitle{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}
+    .sectionTitle h2{margin:0;font-size:1.2rem}
+    .sectionTitle p{margin:0;color:var(--muted);font-size:.95rem}
+    .featured{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width:980px){ .featured{grid-template-columns:1fr} }
+    .fcard{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.02);
+      border-radius:20px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap:12px;
+      align-items:stretch;
+    }
+    .fimg{background-size:cover;background-position:center;min-height:96px;position:relative;}
+    .fimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(0,0,0,.15), rgba(0,0,0,.65));}
+    .fbody{padding:12px 12px 12px 0}
+    .fbody h3{margin:0 0 6px;font-size:1.02rem}
+    .fbody p{margin:0;color:var(--muted);font-size:.92rem}
+    .fcta{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .filter{cursor:pointer;user-select:none;border:1px solid var(--border);background:rgba(255,255,255,.03);padding:8px 10px;border-radius:999px;font-weight:900;font-size:.92rem;}
+    .filter.active{border-color:rgba(14,165,233,.55); background:rgba(14,165,233,.10)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
+    .proj{border:1px solid var(--border);border-radius:20px;background:var(--panel2);overflow:hidden;position:relative;transition:transform .18s ease, border-color .18s ease, filter .18s ease;}
+    .proj:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18);filter:brightness(1.03)}
+    .thumb{position:relative;aspect-ratio:16/9;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-end;justify-content:space-between;padding:12px;overflow:hidden;background-image:var(--bgimg);background-size:cover;background-position:center;}
+    .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.70));}
+    .thumb > *{position:relative;z-index:2;}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.28);font-weight:950;font-size:.9rem;}
+    .play{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.30);font-weight:950;cursor:pointer;transition:transform .16s ease, filter .16s ease;text-decoration:none!important;}
+    .play:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .content{padding:14px}
+    .content h3{margin:0 0 6px;font-size:1.06rem}
+    .content p{margin:0;color:var(--muted)}
+    .impact{
+      margin-top:10px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+      border-radius:16px;
+      padding:10px 12px;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+    .impact b{color:var(--text)}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);border-radius:999px;padding:4px 9px;font-size:.82rem;color:var(--muted);font-weight:850;}
+    .actionsRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .footer{margin-top:18px;text-align:center;color:var(--muted);font-size:.92rem}
+    @media (max-width:520px){ .chip{display:none} }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>Renny Espinosa <span class="mono">@Rening23</span></b>
+          <span data-i18n="subtitle">Survey Engineer · GIS Specialist · Python Developer</span>
+        </div>
+      </div>
+      <div class="navlinks">
+        <button class="btn small toggle active" id="btnEN" aria-label="English">EN</button>
+        <button class="btn small toggle" id="btnES" aria-label="Español">ES</button>
+        <span class="chip"><span class="dot"></span> Valencia</span>
+        <span class="chip"><span class="dot g"></span> Remote</span>
+        <span class="chip"><span class="dot p"></span> Demos</span>
+        <a class="btn small ghost" href="https://github.com/Rening23" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn small" href="https://www.linkedin.com/in/renny-espinosa-30147962/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn small primary" href="mailto:rennyespinosa@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="card">
+        <h1 data-i18n="heroTitle">Geospatial software you can <span style="color:var(--accent)">see</span>, <span style="color:var(--accent2)">run</span>, and <span style="color:var(--accent3)">ship</span>.</h1>
+        <p data-i18n="heroText">
+          I build practical tools that connect surveying & geodesy with modern software engineering:
+          <span class="mono">Django/DRF</span> APIs, <span class="mono">React</span> web mapping,
+          <span class="mono">PostGIS</span> spatial workflows, and Dockerized delivery.
+        </p>
+        <div class="badges" aria-label="Highlights">
+          <span class="badge"><span data-i18n="bBackend">Backend</span>: <code>Python · Django · DRF</code></span>
+          <span class="badge"><span data-i18n="bGeo">Geo</span>: <code>PostGIS · PyProj · Raster/Vector</code></span>
+          <span class="badge"><span data-i18n="bFrontend">Frontend</span>: <code>React · Leaflet</code></span>
+          <span class="badge"><span data-i18n="bDevops">DevOps</span>: <code>Docker · Linux</code></span>
+        </div>
+
+        <div class="ship">
+          <h3 data-i18n="shipTitle">What I ship</h3>
+          <ul class="bullets">
+            <li data-i18n="ship1"><b>Geospatial APIs</b> (Django/DRF) with PostGIS queries, validations and exports.</li>
+            <li data-i18n="ship2"><b>Web mapping UIs</b> (React + Leaflet) for real workflows: upload, draw, analyze, download.</li>
+            <li data-i18n="ship3"><b>Processing pipelines</b> (Raster/Vector, PyProj, Rasterio) packaged with Docker for reproducibility.</li>
+          </ul>
+        </div>
+
+        <p style="margin-top:10px;color:var(--muted)" data-i18n="demoHint">
+          Click <b>Watch demo</b> → it opens the project README (the demo video is at the top).
+        </p>
+      </div>
+
+      <aside class="card rightbox">
+        <div class="stat">
+          <b data-i18n="stat1t">13+ years in GIS / Surveying</b>
+          <span data-i18n="stat1d">Geodesy & topography + software development mindset.</span>
+        </div>
+        <div class="stat">
+          <b data-i18n="stat2t">Full‑stack geospatial builder</b>
+          <span data-i18n="stat2d">From data & math to APIs, UI and deployment.</span>
+        </div>
+        <div class="stat">
+          <b data-i18n="stat3t">Open to roles</b>
+          <span data-i18n="stat3d">Backend / Full‑stack (geo), GIS product engineering, spatial pipelines.</span>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn primary" href="#projects" data-i18n="btnProjects">View projects</a>
+          <a class="btn" href="mailto:rennyespinosa@gmail.com?subject=Interview%20-%20Renny%20Espinosa" data-i18n="btnContact">Contact</a>
+          <a class="btn ghost" href="https://github.com/Rening23?tab=repositories" target="_blank" rel="noreferrer" data-i18n="btnRepos">All repos</a>
+        </div>
+
+        <div style="margin-top:6px; color:var(--muted); font-size:.92rem" data-i18n="noteRecruiter">
+          Recruiter-friendly: fast overview + demos + clear outputs.
+        </div>
+      </aside>
+    </section>
+
+    <div class="sectionTitle" id="projects">
+      <div>
+        <h2 data-i18n="featuredTitle">Featured demo projects</h2>
+        <p data-i18n="featuredDesc">The 3 that best show my end-to-end workflow.</p>
+      </div>
+    </div>
+
+    <section class="featured">
+      <div class="fcard">
+        <div class="fimg" style="background-image:url('assets/minigis.png')"></div>
+        <div class="fbody">
+          <h3>Geocodev-miniGis</h3>
+          <p data-i18n="f1">Web GIS with Shapefile upload, attribute table, drawing tools and buffers.</p>
+          <div class="fcta">
+            <a class="btn small primary" href="https://github.com/Rening23/Geocodev-miniGis#readme" target="_blank" rel="noreferrer" data-i18n="watchDemo">▶ Watch demo</a>
+            <a class="btn small" href="https://github.com/Rening23/Geocodev-miniGis" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="fimg" style="background-image:url('assets/cuencas.png')"></div>
+        <div class="fbody">
+          <h3>Geocodev-Watershed</h3>
+          <p data-i18n="f2">Watershed delineation from DTM + outlet point; returns GeoJSON + metrics.</p>
+          <div class="fcta">
+            <a class="btn small primary" href="https://github.com/Rening23/Geocodev-Watershed#readme" target="_blank" rel="noreferrer" data-i18n="watchDemo">▶ Watch demo</a>
+            <a class="btn small" href="https://github.com/Rening23/Geocodev-Watershed" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="fimg" style="background-image:url('assets/coordenadasgeoutm.jpg')"></div>
+        <div class="fbody">
+          <h3>Geocodev-Coordinates</h3>
+          <p data-i18n="f3">Geographic ⇄ UTM conversion with batch CSV/Excel support.</p>
+          <div class="fcta">
+            <a class="btn small primary" href="https://github.com/Rening23/Geocodev-Coordinates#readme" target="_blank" rel="noreferrer" data-i18n="watchDemo">▶ Watch demo</a>
+            <a class="btn small" href="https://github.com/Rening23/Geocodev-Coordinates" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sectionTitle" style="margin-top:18px">
+      <div>
+        <h2 data-i18n="allProjectsTitle">All projects</h2>
+        <p data-i18n="allProjectsDesc">Visual cards + stack + short impact line.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Project filters">
+      <div class="filter active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All</div>
+      <div class="filter" data-filter="fullstack" role="tab" aria-selected="false" data-i18n="filterFull">Full‑stack</div>
+      <div class="filter" data-filter="geodesy" role="tab" aria-selected="false" data-i18n="filterGeo">Geodesy</div>
+      <div class="filter" data-filter="hydrology" role="tab" aria-selected="false" data-i18n="filterHydro">Hydrology</div>
+      <div class="filter" data-filter="python" role="tab" aria-selected="false" data-i18n="filterPython">Python tools</div>
+    </div>
+
+    <section class="grid" id="grid">
+      <article class="proj" data-tags="all fullstack">
+        <div class="thumb" style="--bgimg:url('assets/minigis.png')">
+          <span class="pill" data-i18n="p1pill">🗺️ miniGIS · Shapefiles + buffers</span>
+          <a class="play" href="https://github.com/Rening23/Geocodev-miniGis#readme" target="_blank" rel="noreferrer" data-i18n="watchDemo">▶ Watch demo</a>
+        </div>
+        <div class="content">
+          <h3>Geocodev-miniGis</h3>
+          <p data-i18n="p1desc">Web GIS: load & visualize Shapefiles, view attribute table, draw tools and create buffers. Dockerized.</p>
+          <div class="impact" data-i18n="p1impact"><b>Impact:</b> upload → visualize → buffer → download; shows end‑to‑end full‑stack GIS workflow.</div>
+          <div class="meta"><span class="tag">Django · DRF</span><span class="tag">React (Vite)</span><span class="tag">Leaflet</span><span class="tag">PostGIS</span><span class="tag">Docker</span></div>
+          <div class="actionsRow">
+            <a class="btn small primary" href="https://github.com/Rening23/Geocodev-miniGis" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a>
+            <a class="btn small" href="https://github.com/Rening23/Geocodev-miniGis#readme" target="_blank" rel="noreferrer" data-i18n="openReadme">Readme</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="all fullstack hydrology">
+        <div class="thumb" style="--bgimg:url('assets/cuencas.png')">
+          <span class="pill" data-i18n="p2pill">💧 Watershed · DTM + pour point</span>
+          <a class="play" href="https://github.com/Rening23/Geocodev-Watershed#readme" target="_blank" rel="noreferrer" data-i18n="watchDemo">▶ Watch demo</a>
+        </div>
+        <div class="content">
+          <h3>Geocodev-Watershed</h3>
+          <p data-i18n="p2desc">Delineate a watershed from a DTM (GeoTIFF) + outlet point. Backend API + map UI; outputs GeoJSON with metrics.</p>
+          <div class="impact" data-i18n="p2impact"><b>Output:</b> GeoJSON basin polygon + metrics (area, perimeter). <b>Value:</b> hydrology workflow packaged as a web tool.</div>
+          <div class="meta"><span class="tag">Django · DRF</span><span class="tag">React</span><span class="tag">Rasterio</span><span class="tag">PySheds</span><span class="tag">PyProj</span></div>
+          <div class="actionsRow">
+            <a class="btn small primary" href="https://github.com/Rening23/Geocodev-Watershed" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a>
+            <a class="btn small" href="https://github.com/Rening23/Geocodev-Watershed#readme" target="_blank" rel="noreferrer" data-i18n="openReadme">Readme</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="all fullstack geodesy">
+        <div class="thumb" style="--bgimg:url('assets/coordenadasgeoutm.jpg')">
+          <span class="pill" data-i18n="p3pill">🧭 Coordinates · Geo ⇄ UTM</span>
+          <a class="play" href="https://github.com/Rening23/Geocodev-Coordinates#readme" target="_blank" rel="noreferrer" data-i18n="watchDemo">▶ Watch demo</a>
+        </div>
+        <div class="content">
+          <h3>Geocodev-Coordinates</h3>
+          <p data-i18n="p3desc">Coordinate conversions: Geographic ⇄ UTM (WGS84). Manual inputs + batch CSV/Excel. Django backend + React UI.</p>
+          <div class="impact" data-i18n="p3impact"><b>Output:</b> transformed coordinates + downloadable table. <b>Value:</b> fast, practical geodesy utility with batch processing.</div>
+          <div class="meta"><span class="tag">Django · DRF</span><span class="tag">React</span><span class="tag">PyProj</span><span class="tag">Pandas</span><span class="tag">Docker</span></div>
+          <div class="actionsRow">
+            <a class="btn small primary" href="https://github.com/Rening23/Geocodev-Coordinates" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a>
+            <a class="btn small" href="https://github.com/Rening23/Geocodev-Coordinates#readme" target="_blank" rel="noreferrer" data-i18n="openReadme">Readme</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="all python">
+        <div class="thumb" style="--bgimg:url('assets/dem.png')">
+          <span class="pill" data-i18n="p4pill">🏔️ DEM → Contours</span>
+          <a class="play" href="https://github.com/Rening23/dem-to-contours#readme" target="_blank" rel="noreferrer" data-i18n="openRepoArrow">↗ Open repo</a>
+        </div>
+        <div class="content">
+          <h3>dem-to-contours</h3>
+          <p data-i18n="p4desc">Python/Colab workflow to load a DTM, visualize it, and generate contour lines.</p>
+          <div class="impact" data-i18n="p4impact"><b>Output:</b> contour lines from DEM. <b>Value:</b> fast terrain understanding for mapping/engineering.</div>
+          <div class="meta"><span class="tag">Python</span><span class="tag">Notebooks</span><span class="tag">Raster</span></div>
+          <div class="actionsRow"><a class="btn small primary" href="https://github.com/Rening23/dem-to-contours" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="all python">
+        <div class="thumb" style="--bgimg:url('assets/raster.png')">
+          <span class="pill" data-i18n="p5pill">✂️ Clip raster by polygon</span>
+          <a class="play" href="https://github.com/Rening23/CORTAR-RASTER#readme" target="_blank" rel="noreferrer" data-i18n="openRepoArrow">↗ Open repo</a>
+        </div>
+        <div class="content">
+          <h3>CORTAR-RASTER</h3>
+          <p data-i18n="p5desc">Colab-friendly tool to clip raster imagery using a polygon geometry.</p>
+          <div class="impact" data-i18n="p5impact"><b>Output:</b> clipped raster. <b>Value:</b> practical preprocessing step for analysis pipelines.</div>
+          <div class="meta"><span class="tag">Python</span><span class="tag">Colab</span><span class="tag">Raster</span></div>
+          <div class="actionsRow"><a class="btn small primary" href="https://github.com/Rening23/CORTAR-RASTER" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="all python geodesy">
+        <div class="thumb" style="--bgimg:url('assets/facescala5.png')">
+          <span class="pill" data-i18n="p6pill">📐 UTM scale factor</span>
+          <a class="play" href="https://github.com/Rening23/Scale-factor-UTM#readme" target="_blank" rel="noreferrer" data-i18n="openRepoArrow">↗ Open repo</a>
+        </div>
+        <div class="content">
+          <h3>Scale-factor-UTM</h3>
+          <p data-i18n="p6desc">Utility to compute/understand UTM scale factor — useful for surveying workflows.</p>
+          <div class="impact" data-i18n="p6impact"><b>Output:</b> scale factor. <b>Value:</b> helps reduce distance errors when working in projected coordinates.</div>
+          <div class="meta"><span class="tag">Python</span><span class="tag">Geodesy</span></div>
+          <div class="actionsRow"><a class="btn small primary" href="https://github.com/Rening23/Scale-factor-UTM" target="_blank" rel="noreferrer" data-i18n="openRepo">Repo</a></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer">© <span id="y"></span> Renny Espinosa · Portfolio</div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Filter
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".proj");
+    filters.forEach(f => f.addEventListener("click", () => {
+      filters.forEach(x => { x.classList.remove("active"); x.setAttribute("aria-selected","false"); });
+      f.classList.add("active");
+      f.setAttribute("aria-selected","true");
+      const k = f.dataset.filter;
+      cards.forEach(c => {
+        const tags = (c.dataset.tags || "");
+        c.style.display = (k === "all" || tags.includes(k)) ? "" : "none";
+      });
+    }));
+
+    // i18n dictionary
+    const dict = {
+      en: {
+        subtitle: "Survey Engineer · GIS Specialist · Python Developer",
+        heroTitle: "Geospatial software you can <span style='color:var(--accent)'>see</span>, <span style='color:var(--accent2)'>run</span>, and <span style='color:var(--accent3)'>ship</span>.",
+        heroText: "I build practical tools that connect surveying & geodesy with modern software engineering: <span class='mono'>Django/DRF</span> APIs, <span class='mono'>React</span> web mapping, <span class='mono'>PostGIS</span> spatial workflows, and Dockerized delivery.",
+        bBackend: "Backend", bGeo: "Geo", bFrontend: "Frontend", bDevops: "DevOps",
+        shipTitle: "What I ship",
+        ship1: "<b>Geospatial APIs</b> (Django/DRF) with PostGIS queries, validations and exports.",
+        ship2: "<b>Web mapping UIs</b> (React + Leaflet) for real workflows: upload, draw, analyze, download.",
+        ship3: "<b>Processing pipelines</b> (Raster/Vector, PyProj, Rasterio) packaged with Docker for reproducibility.",
+        demoHint: "Click <b>Watch demo</b> → it opens the project README (the demo video is at the top).",
+        stat1t: "13+ years in GIS / Surveying",
+        stat1d: "Geodesy & topography + software development mindset.",
+        stat2t: "Full‑stack geospatial builder",
+        stat2d: "From data & math to APIs, UI and deployment.",
+        stat3t: "Open to roles",
+        stat3d: "Backend / Full‑stack (geo), GIS product engineering, spatial pipelines.",
+        btnProjects: "View projects",
+        btnContact: "Contact",
+        btnRepos: "All repos",
+        noteRecruiter: "Recruiter-friendly: fast overview + demos + clear outputs.",
+        featuredTitle: "Featured demo projects",
+        featuredDesc: "The 3 that best show my end-to-end workflow.",
+        f1: "Web GIS with Shapefile upload, attribute table, drawing tools and buffers.",
+        f2: "Watershed delineation from DTM + outlet point; returns GeoJSON + metrics.",
+        f3: "Geographic ⇄ UTM conversion with batch CSV/Excel support.",
+        watchDemo: "▶ Watch demo",
+        openRepo: "Repo",
+        openReadme: "Readme",
+        openRepoArrow: "↗ Open repo",
+        allProjectsTitle: "All projects",
+        allProjectsDesc: "Visual cards + stack + short impact line.",
+        filterAll:"All", filterFull:"Full‑stack", filterGeo:"Geodesy", filterHydro:"Hydrology", filterPython:"Python tools",
+        p1pill:"🗺️ miniGIS · Shapefiles + buffers",
+        p1desc:"Web GIS: load & visualize Shapefiles, view attribute table, draw tools and create buffers. Dockerized.",
+        p1impact:"<b>Impact:</b> upload → visualize → buffer → download; shows end‑to‑end full‑stack GIS workflow.",
+        p2pill:"💧 Watershed · DTM + pour point",
+        p2desc:"Delineate a watershed from a DTM (GeoTIFF) + outlet point. Backend API + map UI; outputs GeoJSON with metrics.",
+        p2impact:"<b>Output:</b> GeoJSON basin polygon + metrics (area, perimeter). <b>Value:</b> hydrology workflow packaged as a web tool.",
+        p3pill:"🧭 Coordinates · Geo ⇄ UTM",
+        p3desc:"Coordinate conversions: Geographic ⇄ UTM (WGS84). Manual inputs + batch CSV/Excel. Django backend + React UI.",
+        p3impact:"<b>Output:</b> transformed coordinates + downloadable table. <b>Value:</b> fast, practical geodesy utility with batch processing.",
+        p4pill:"🏔️ DEM → Contours",
+        p4desc:"Python/Colab workflow to load a DTM, visualize it, and generate contour lines.",
+        p4impact:"<b>Output:</b> contour lines from DEM. <b>Value:</b> fast terrain understanding for mapping/engineering.",
+        p5pill:"✂️ Clip raster by polygon",
+        p5desc:"Colab-friendly tool to clip raster imagery using a polygon geometry.",
+        p5impact:"<b>Output:</b> clipped raster. <b>Value:</b> practical preprocessing step for analysis pipelines.",
+        p6pill:"📐 UTM scale factor",
+        p6desc:"Utility to compute/understand UTM scale factor — useful for surveying workflows.",
+        p6impact:"<b>Output:</b> scale factor. <b>Value:</b> helps reduce distance errors when working in projected coordinates."
+      },
+      es: {
+        subtitle: "Ingeniero Topógrafo · Especialista GIS · Desarrollador Python",
+        heroTitle: "Software geoespacial que puedes <span style='color:var(--accent)'>ver</span>, <span style='color:var(--accent2)'>usar</span> y <span style='color:var(--accent3)'>desplegar</span>.",
+        heroText: "Construyo herramientas prácticas que conectan topografía y geodesia con ingeniería de software moderna: APIs con <span class='mono'>Django/DRF</span>, web mapping con <span class='mono'>React</span>, flujos espaciales con <span class='mono'>PostGIS</span> y entrega reproducible con Docker.",
+        bBackend: "Backend", bGeo: "Geo", bFrontend: "Frontend", bDevops: "DevOps",
+        shipTitle: "Lo que desarrollo y entrego",
+        ship1: "<b>APIs geoespaciales</b> (Django/DRF) con consultas PostGIS, validaciones y exportaciones.",
+        ship2: "<b>Interfaces de mapas</b> (React + Leaflet) para flujos reales: cargar, dibujar, analizar, descargar.",
+        ship3: "<b>Procesamiento</b> (Raster/Vector, PyProj, Rasterio) empaquetado con Docker para reproducibilidad.",
+        demoHint: "Clic en <b>Watch demo</b> → abre el README del proyecto (el video está arriba).",
+        stat1t: "13+ años en GIS / Topografía",
+        stat1d: "Geodesia y topografía + mentalidad de desarrollo de software.",
+        stat2t: "Constructor geoespacial full‑stack",
+        stat2d: "De los datos y la matemática a la API, UI y despliegue.",
+        stat3t: "Disponible para roles",
+        stat3d: "Backend / Full‑stack (geo), ingeniería de producto GIS, pipelines espaciales.",
+        btnProjects: "Ver proyectos",
+        btnContact: "Contacto",
+        btnRepos: "Todos los repos",
+        noteRecruiter: "Enfocado a reclutadores: resumen rápido + demos + salidas claras.",
+        featuredTitle: "Proyectos destacados (con demo)",
+        featuredDesc: "Los 3 que mejor muestran mi flujo end‑to‑end.",
+        f1: "Web GIS con carga de Shapefile, tabla de atributos, herramientas de dibujo y buffers.",
+        f2: "Delimitación de cuencas desde DTM + punto de salida; entrega GeoJSON + métricas.",
+        f3: "Conversión Geográficas ⇄ UTM con soporte por lotes (CSV/Excel).",
+        watchDemo: "▶ Ver demo",
+        openRepo: "Repo",
+        openReadme: "Readme",
+        openRepoArrow: "↗ Abrir repo",
+        allProjectsTitle: "Todos los proyectos",
+        allProjectsDesc: "Tarjetas visuales + stack + línea de impacto.",
+        filterAll:"Todos", filterFull:"Full‑stack", filterGeo:"Geodesia", filterHydro:"Hidrología", filterPython:"Herramientas Python",
+        p1pill:"🗺️ miniGIS · Shapefiles + buffers",
+        p1desc:"Web GIS: cargar y visualizar Shapefiles, ver tabla de atributos, herramientas de dibujo y buffers. Dockerizado.",
+        p1impact:"<b>Impacto:</b> cargar → visualizar → buffer → descargar; demuestra flujo GIS full‑stack completo.",
+        p2pill:"💧 Cuencas · DTM + punto de salida",
+        p2desc:"Delimita una cuenca desde un DTM (GeoTIFF) + punto de salida. API backend + UI de mapa; exporta GeoJSON con métricas.",
+        p2impact:"<b>Salida:</b> polígono GeoJSON + métricas (área, perímetro). <b>Valor:</b> flujo hidrológico convertido en herramienta web.",
+        p3pill:"🧭 Coordenadas · Geo ⇄ UTM",
+        p3desc:"Conversión de coordenadas: Geográficas ⇄ UTM (WGS84). Entrada manual + por lotes CSV/Excel. Backend Django + UI React.",
+        p3impact:"<b>Salida:</b> coordenadas transformadas + tabla descargable. <b>Valor:</b> utilidad geodésica rápida con procesamiento por lotes.",
+        p4pill:"🏔️ DEM → Curvas de nivel",
+        p4desc:"Flujo Python/Colab para cargar un DTM, visualizarlo y generar curvas de nivel.",
+        p4impact:"<b>Salida:</b> curvas de nivel desde DEM. <b>Valor:</b> comprensión rápida del terreno para cartografía/ingeniería.",
+        p5pill:"✂️ Recortar raster por polígono",
+        p5desc:"Herramienta compatible con Colab para recortar imágenes raster usando una geometría poligonal.",
+        p5impact:"<b>Salida:</b> raster recortado. <b>Valor:</b> paso práctico de preprocesamiento para análisis.",
+        p6pill:"📐 Factor de escala UTM",
+        p6desc:"Utilidad para calcular/entender el factor de escala UTM — útil en flujos de topografía.",
+        p6impact:"<b>Salida:</b> factor de escala. <b>Valor:</b> ayuda a reducir errores de distancia en coordenadas proyectadas."
+      }
+    };
+
+    function setLang(lang){
+      const map = dict[lang] || dict.en;
+      document.documentElement.lang = (lang === "es") ? "es" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if(map[key] !== undefined) el.innerHTML = map[key];
+      });
+      const enBtn = document.getElementById("btnEN");
+      const esBtn = document.getElementById("btnES");
+      if(lang === "es"){ esBtn.classList.add("active"); enBtn.classList.remove("active"); }
+      else { enBtn.classList.add("active"); esBtn.classList.remove("active"); }
+      localStorage.setItem("lang", lang);
+    }
+    document.getElementById("btnEN").addEventListener("click", () => setLang("en"));
+    document.getElementById("btnES").addEventListener("click", () => setLang("es"));
+    setLang(localStorage.getItem("lang") || "en");
+  </script>
+</body>
+</html>
